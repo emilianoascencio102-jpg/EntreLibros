@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EntreLibros | Comunidad de lectores</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand brand fs-3" href="#" data-page="inicio">EntreLibros<span class="text-secondary">.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-lg-2">
+        <li class="nav-item"><a class="nav-link active" href="#" data-page="inicio">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="biblioteca">Mi biblioteca</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="grupos">Grupos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="chat">Chat</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="perfil">Perfil</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="acceso">Ingresar</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4 py-lg-5">
+  <!-- PANTALLA 1: INICIO DE SESIÓN Y REGISTRO -->
+  <section id="acceso" class="page-section">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-xl-6">
+        <div class="soft-card p-4 p-md-5">
+          <p class="eyebrow mb-2">Tu próxima historia comienza aquí</p>
+          <h1 class="section-title mb-2">Bienvenido a EntreLibros</h1>
+          <p class="text-secondary mb-4">Inicia sesión o crea una cuenta para organizar tus lecturas y conocer a otros lectores.</p>
+          <form id="loginForm">
+            <div class="mb-3">
+              <label for="email" class="form-label">Correo electrónico</label>
+              <input id="email" type="email" class="form-control" placeholder="tunombre@correo.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Contraseña</label>
+              <input id="password" type="password" class="form-control" placeholder="Ingresa tu contraseña" required>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Iniciar sesión</button>
+          </form>
+          <div class="text-center mt-3">
+            <span class="text-secondary">¿Todavía no tienes cuenta?</span>
+            <button class="btn btn-link p-0 text-decoration-none" data-bs-toggle="modal" data-bs-target="#registerModal">Crear una cuenta</button>
+          </div>
+          <p class="small text-secondary mt-3 mb-0">Demostración académica: el formulario muestra una confirmación, no crea una cuenta real.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: INICIO -->
+  <section id="inicio" class="page-section active">
+    <div class="hero p-4 p-md-5 mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <p class="eyebrow mb-2">Una comunidad para lectores</p>
+          <h1 class="display-title display-4 fw-semibold">Los libros se disfrutan más cuando se comparten.</h1>
+          <p class="lead text-secondary mt-3">Organiza tus lecturas, descubre nuevas historias y conversa con personas que comparten tus gustos.</p>
+          <button class="btn btn-primary btn-lg me-2" data-page="grupos">Explorar grupos</button>
+          <button class="btn btn-outline-primary btn-lg" data-page="biblioteca">Mi biblioteca</button>
+        </div>
+        <div class="col-lg-5 text-center">
+          <div class="display-1">📚</div>
+          <p class="brand fs-3 mb-0">Lee · Comparte · Conecta</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+      <div><p class="eyebrow mb-1">Para descubrir</p><h2 class="section-title mb-0">Libros recomendados</h2></div>
+      <div class="input-group" style="max-width: 310px">
+        <input id="bookSearch" class="form-control" placeholder="Buscar libros por título o autor..." aria-label="Buscar libro o autor">
+        <button class="btn btn-outline-primary" id="searchButton">Buscar</button>
+      </div>
+    </div>
+    <p id="searchStatus" class="small text-secondary mt-3" aria-live="polite">Explora las recomendaciones o busca un libro con Google Books.</p>
+    <div class="row g-3" id="homeBooks">
+      <div class="col-6 col-md-4 col-lg-2 book-item" data-search="orgullo prejuicio jane austen">
+        <div class="book-card p-2"><div class="book-cover cover-one">Orgullo y prejuicio</div><div class="p-2"><strong class="small d-block">Orgullo y prejuicio</strong><small class="text-secondary">Jane Austen</small><button class="btn btn-sm btn-outline-primary w-100 mt-2 save-book" data-book="Orgullo y prejuicio">Guardar</button></div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 book-item" data-search="el principito antoine de saint exupery">
+        <div class="book-card p-2"><div class="book-cover cover-two">El principito</div><div class="p-2"><strong class="small d-block">El principito</strong><small class="text-secondary">Antoine de Saint-Exupéry</small><button class="btn btn-sm btn-outline-primary w-100 mt-2 save-book" data-book="El principito">Guardar</button></div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 book-item" data-search="la sombra del viento carlos ruiz zafon">
+        <div class="book-card p-2"><div class="book-cover cover-three">La sombra del viento</div><div class="p-2"><strong class="small d-block">La sombra del viento</strong><small class="text-secondary">Carlos Ruiz Zafón</small><button class="btn btn-sm btn-outline-primary w-100 mt-2 save-book" data-book="La sombra del viento">Guardar</button></div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 book-item" data-search="it stephen king terror">
+        <div class="book-card p-2"><div class="book-cover cover-four">It</div><div class="p-2"><strong class="small d-block">It</strong><small class="text-secondary">Stephen King</small><button class="btn btn-sm btn-outline-primary w-100 mt-2 save-book" data-book="It">Guardar</button></div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 book-item" data-search="mujercitas louisa may alcott">
+        <div class="book-card p-2"><div class="book-cover cover-five">Mujercitas</div><div class="p-2"><strong class="small d-block">Mujercitas</strong><small class="text-secondary">Louisa May Alcott</small><button class="btn btn-sm btn-outline-primary w-100 mt-2 save-book" data-book="Mujercitas">Guardar</button></div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 book-item" data-search="cronica de una muerte anunciada gabriel garcia marquez">
+        <div class="book-card p-2"><div class="book-cover cover-six">Crónica de una muerte anunciada</div><div class="p-2"><strong class="small d-block">Crónica de una muerte anunciada</strong><small class="text-secondary">Gabriel García Márquez</small><button class="btn btn-sm btn-outline-primary w-100 mt-2 save-book" data-book="Crónica de una muerte anunciada">Guardar</button></div></div>
+      </div>
+    </div>
+    <p id="noResults" class="text-secondary mt-3 d-none">No encontramos coincidencias. Intenta con otro título o autor.</p>
+
+    <div class="mt-5">
+      <p class="eyebrow mb-1">Conoce a otros lectores</p>
+      <h2 class="section-title">Grupos activos</h2>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="soft-card p-3"><span class="tag">Fantasía</span><h5 class="mt-3">Mundos imaginarios</h5><p class="text-secondary small">Comparte teorías y recomendaciones de fantasía.</p><button class="btn btn-sm btn-outline-primary" data-page="grupos">Ver grupo</button></div></div>
+        <div class="col-md-4"><div class="soft-card p-3"><span class="tag">Romance</span><h5 class="mt-3">Historias que enamoran</h5><p class="text-secondary small">Un espacio para hablar de historias románticas.</p><button class="btn btn-sm btn-outline-primary" data-page="grupos">Ver grupo</button></div></div>
+        <div class="col-md-4"><div class="soft-card p-3"><span class="tag">Misterio</span><h5 class="mt-3">Detectives literarios</h5><p class="text-secondary small">Resuelve misterios y comparte tus teorías.</p><button class="btn btn-sm btn-outline-primary" data-page="grupos">Ver grupo</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 3: MI BIBLIOTECA -->
+  <section id="biblioteca" class="page-section">
+    <p class="eyebrow mb-1">Tus lecturas</p>
+    <h1 class="section-title mb-2">Mi biblioteca</h1>
+    <p class="text-secondary mb-4">Organiza tus libros según el momento en el que se encuentran.</p>
+    <div class="row g-3">
+      <div class="col-lg-4"><div class="soft-card p-3"><h4 class="section-title">Quiero leer <span class="tag" id="count-want">0</span></h4><div id="list-want" class="small text-secondary">Todavía no agregas libros.</div></div></div>
+      <div class="col-lg-4"><div class="soft-card p-3"><h4 class="section-title">Leyendo <span class="tag" id="count-reading">0</span></h4><div id="list-reading" class="small text-secondary">Todavía no agregas libros.</div></div></div>
+      <div class="col-lg-4"><div class="soft-card p-3"><h4 class="section-title">Leídos <span class="tag" id="count-read">0</span></h4><div id="list-read" class="small text-secondary">Todavía no agregas libros.</div></div></div>
+    </div>
+    <div class="soft-card p-3 mt-4">
+      <h5 class="section-title">Cambiar estado de lectura</h5>
+      <p class="small text-secondary">Selecciona un libro guardado y cambia su categoría.</p>
+      <div class="row g-2">
+        <div class="col-md-5"><select id="statusBook" class="form-select"><option value="">Selecciona un libro</option></select></div>
+        <div class="col-md-4"><select id="bookStatus" class="form-select"><option value="want">Quiero leer</option><option value="reading">Leyendo</option><option value="read">Leídos</option></select></div>
+        <div class="col-md-3"><button id="changeStatus" class="btn btn-primary w-100" data-bs-toggle="tooltip" data-bs-placement="top" title="Actualiza la categoría de este libro">Actualizar estado</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 4: GRUPOS -->
+  <section id="grupos" class="page-section">
+    <p class="eyebrow mb-1">Encuentra tu comunidad</p>
+    <h1 class="section-title mb-2">Grupos literarios</h1>
+    <p class="text-secondary mb-4">Elige el género que más te guste y conoce lectores con intereses parecidos.</p>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3"><div class="soft-card p-3"><span class="tag">Romance</span><h4 class="section-title mt-3">Historias que enamoran</h4><p class="small text-secondary">Recomendaciones, personajes favoritos y finales inolvidables.</p><button class="btn btn-outline-primary btn-sm mb-2" data-bs-toggle="popover" data-bs-trigger="focus" title="Sobre el grupo" data-bs-content="Comunidad para compartir novelas románticas, recomendaciones y opiniones sobre tus historias favoritas.">Información del grupo</button><button class="btn btn-primary btn-sm w-100 join-group" data-group="Historias que enamoran">Unirme</button></div></div>
+      <div class="col-md-6 col-lg-3"><div class="soft-card p-3"><span class="tag">Fantasía</span><h4 class="section-title mt-3">Mundos imaginarios</h4><p class="small text-secondary">Magia, aventuras, criaturas y universos fantásticos.</p><button class="btn btn-outline-primary btn-sm mb-2" data-bs-toggle="popover" data-bs-trigger="focus" title="Sobre el grupo" data-bs-content="Comunidad para lectores de fantasía que quieren compartir teorías, recomendaciones y opiniones.">Información del grupo</button><button class="btn btn-primary btn-sm w-100 join-group" data-group="Mundos imaginarios">Unirme</button></div></div>
+      <div class="col-md-6 col-lg-3"><div class="soft-card p-3"><span class="tag">Misterio</span><h4 class="section-title mt-3">Detectives literarios</h4><p class="small text-secondary">Pistas, sospechosos y teorías sobre cada historia.</p><button class="btn btn-outline-primary btn-sm mb-2" data-bs-toggle="popover" data-bs-trigger="focus" title="Sobre el grupo" data-bs-content="Un grupo para comentar novelas de misterio, compartir sospechas y descubrir giros inesperados.">Información del grupo</button><button class="btn btn-primary btn-sm w-100 join-group" data-group="Detectives literarios">Unirme</button></div></div>
+      <div class="col-md-6 col-lg-3"><div class="soft-card p-3"><span class="tag">Terror</span><h4 class="section-title mt-3">Lecturas a oscuras</h4><p class="small text-secondary">Historias que generan suspenso y miedo.</p><button class="btn btn-outline-primary btn-sm mb-2" data-bs-toggle="popover" data-bs-trigger="focus" title="Sobre el grupo" data-bs-content="Comunidad para hablar de libros de terror, escenas inquietantes y autores favoritos.">Información del grupo</button><button class="btn btn-primary btn-sm w-100 join-group" data-group="Lecturas a oscuras">Unirme</button></div></div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 5: CHAT -->
+  <section id="chat" class="page-section">
+    <p class="eyebrow mb-1">Conversa con la comunidad</p>
+    <h1 class="section-title mb-2">Chat del grupo</h1>
+    <p class="text-secondary mb-4">Comparte recomendaciones y comenta tus lecturas.</p>
+    <div class="soft-card p-3">
+      <div class="d-flex justify-content-between align-items-center mb-3"><div><h5 class="mb-0">Mundos imaginarios</h5><small class="text-secondary">Conversación de ejemplo</small></div><span class="tag">Fantasía</span></div>
+      <div class="chat-window mb-3" id="chatWindow" aria-live="polite">
+        <div class="chat-bubble"><strong class="small d-block">Sofía</strong>¿Qué libro de fantasía recomiendan para empezar?</div>
+        <div class="chat-bubble"><strong class="small d-block">Daniel</strong>A mí me gustan las historias con mundos mágicos y mucha aventura.</div>
+        <div class="chat-bubble mine"><strong class="small d-block">Tú</strong>¡Podríamos compartir nuestras listas de favoritos!</div>
+      </div>
+      <form id="chatForm" class="d-flex gap-2"><input id="chatMessage" class="form-control" placeholder="Escribe un mensaje..." required><button class="btn btn-primary" type="submit">Enviar</button></form>
+      <p class="small text-secondary mt-2 mb-0">Los mensajes se muestran en esta demostración local.</p>
+    </div>
+  </section>
+
+  <!-- PANTALLA 6: PERFIL -->
+  <section id="perfil" class="page-section">
+    <p class="eyebrow mb-1">Tu espacio personal</p>
+    <h1 class="section-title mb-4">Mi perfil</h1>
+    <div class="soft-card p-4">
+      <div class="d-flex flex-column flex-sm-row align-items-center gap-3 mb-4">
+        <div class="avatar">📖</div>
+        <div class="text-center text-sm-start"><h3 class="section-title mb-1" id="profileName">Lector/a de EntreLibros</h3><p class="text-secondary mb-0">Amante de las historias y las nuevas recomendaciones.</p></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6"><h5 class="section-title">Sobre mí</h5><p class="text-secondary">Me gusta descubrir nuevos libros, compartir opiniones y conocer personas con gustos literarios similares.</p></div>
+        <div class="col-md-6"><h5 class="section-title">Mis libros favoritos</h5><p class="text-secondary" id="favoriteBooks">Agrega libros a tu biblioteca para comenzar tu colección.</p></div>
+      </div>
+      <hr>
+      <h5 class="section-title">Mis reseñas</h5>
+      <form id="reviewForm" class="mb-3"><label for="reviewText" class="form-label">Escribe una reseña</label><textarea id="reviewText" class="form-control mb-2" rows="3" placeholder="¿Qué te pareció el libro?" required></textarea><button class="btn btn-primary" type="submit">Publicar reseña</button></form>
+      <div id="reviewsList" class="text-secondary small">Todavía no has publicado reseñas.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="py-4 mt-5">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <span class="brand">EntreLibros.</span>
+    <small>Proyecto académico · HTML, CSS, JavaScript y Bootstrap 5</small>
+  </div>
+</footer>
+
+<!-- Modal de registro -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerTitle" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title section-title" id="registerTitle">Crear una cuenta</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <form id="registerForm"><div class="modal-body">
+      <label class="form-label" for="newName">Nombre</label><input id="newName" class="form-control mb-3" required>
+      <label class="form-label" for="newEmail">Correo electrónico</label><input id="newEmail" type="email" class="form-control mb-3" required>
+      <label class="form-label" for="newPassword">Contraseña</label><input id="newPassword" type="password" class="form-control" required>
+    </div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary" type="submit">Crear cuenta</button></div></form>
+  </div></div>
+</div>
+
+<!-- Toast para confirmaciones -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="appToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-header"><strong class="me-auto brand">EntreLibros</strong><small>Ahora</small><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button></div>
+    <div class="toast-body" id="toastMessage">Acción realizada correctamente.</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+:root {
+      --ink: #342b31;
+      --muted: #766a70;
+      --cream: #fbf7f2;
+      --rose: #a95772;
+      --rose-dark: #854158;
+      --pink: #f1dce3;
+      --line: #eee3e6;
+      --sage: #dce8df;
+    }
+    body { background: var(--cream); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .navbar { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); }
+    .brand { color: var(--rose-dark); font-family: Georgia, serif; font-weight: 700; letter-spacing: -.5px; }
+    .nav-link { color: var(--muted); font-weight: 500; }
+    .nav-link.active, .nav-link:hover { color: var(--rose-dark); }
+    .btn-primary { --bs-btn-bg: var(--rose); --bs-btn-border-color: var(--rose); --bs-btn-hover-bg: var(--rose-dark); --bs-btn-hover-border-color: var(--rose-dark); }
+    .btn-outline-primary { --bs-btn-color: var(--rose-dark); --bs-btn-border-color: #c98ba0; --bs-btn-hover-bg: var(--rose); --bs-btn-hover-border-color: var(--rose); }
+    .hero { background: linear-gradient(120deg, #f3e1e6, #f8eee5); border-radius: 1.5rem; }
+    .eyebrow { color: var(--rose-dark); text-transform: uppercase; letter-spacing: 2px; font-size: .75rem; font-weight: 700; }
+    .display-title { font-family: Georgia, serif; letter-spacing: -1.5px; }
+    .section-title { font-family: Georgia, serif; }
+    .book-card, .soft-card { background: #fff; border: 1px solid var(--line); border-radius: 1rem; height: 100%; }
+    .book-cover { height: 190px; border-radius: .7rem; display: flex; align-items: end; padding: 1rem; color: white; font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; box-shadow: inset 0 -70px 60px rgba(0,0,0,.28); }
+    .cover-one { background: linear-gradient(145deg,#7b4a58,#d6a2a5); }
+    .cover-two { background: linear-gradient(145deg,#344b59,#8aa3a0); }
+    .cover-three { background: linear-gradient(145deg,#6a5a45,#c5a36e); }
+    .cover-four { background: linear-gradient(145deg,#433e60,#a28bb5); }
+    .cover-five { background: linear-gradient(145deg,#38544a,#9db49a); }
+    .cover-six { background: linear-gradient(145deg,#704c3f,#d59b79); }
+    .tag { background: #f7edf0; color: var(--rose-dark); border-radius: 99px; padding: .3rem .7rem; font-size: .78rem; }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+    .form-control:focus { border-color: #c98ba0; box-shadow: 0 0 0 .2rem rgba(169,87,114,.14); }
+    .chat-window { background: #fff; border: 1px solid var(--line); border-radius: 1rem; min-height: 300px; max-height: 390px; overflow-y: auto; padding: 1rem; }
+    .chat-bubble { background: #f7edf0; border-radius: 1rem 1rem 1rem .2rem; padding: .65rem .85rem; max-width: 80%; width: fit-content; margin-bottom: .7rem; }
+    .chat-bubble.mine { background: var(--sage); border-radius: 1rem 1rem .2rem 1rem; margin-left: auto; }
+    .avatar { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--pink); color: var(--rose-dark); font-size: 2rem; }
+    footer { color: var(--muted); border-top: 1px solid var(--line); }
+    @media (max-width: 575px) { .book-cover { height: 155px; } .display-title { font-size: 2.5rem; } }
+
+/* Portadas devueltas por Google Books API */
+.api-book-cover { width: 100%; height: 190px; object-fit: contain; background: #f5eef0; border-radius: .7rem; }
+.api-cover-placeholder { height: 190px; overflow: hidden; overflow-wrap: anywhere; }
